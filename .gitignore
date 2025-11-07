@@ -1,0 +1,32 @@
+# Ignore Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Ignore model weights and large files
+*.h5
+*.hdf5
+*.pkl
+*.pt
+*.onnx
+*.ckpt
+
+# Ignore Gradio and temporary logs
+.gradio/
+logs/
+archive/
+
+# Ignore virtual environments
+venv/
+env/
+
+# Ignore dataset or report directories
+reports/
+data/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
