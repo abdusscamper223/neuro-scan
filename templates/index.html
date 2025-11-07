@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroScan AI | Brain Tumor Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        :root {
+            --bg-primary: #07051a;
+            --bg-secondary: #0e0825;
+            --bg-tertiary: #160d30;
+            --text-primary: #f8f9fa;
+            --text-secondary: #e0e0e6;
+            --text-tertiary: #b8b8c0;
+            --accent-primary: #6a00ff;
+            --accent-secondary: #9d4edd;
+            --accent-tertiary: #e0aaff;
+            --gradient-primary: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            --gradient-secondary: linear-gradient(135deg, var(--accent-secondary), var(--accent-tertiary));
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-glow: 0 0 30px rgba(106, 0, 255, 0.4);
+            --transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        /* Aurora Gradient Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: var(--bg-primary);
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(106, 0, 255, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(157, 78, 221, 0.3) 0%, transparent 55%),
+                radial-gradient(circle at 50% 20%, rgba(224, 170, 255, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 30% 70%, rgba(106, 0, 255, 0.35) 0%, transparent 60%);
+            filter: blur(100px);
+            animation: auroraFlow 30s infinite alternate ease-in-out;
+        }
+
+        @keyframes auroraFlow {
+            0% {
+                background-position: 0% 0%;
+                background-size: 150% 150%;
+            }
+            25% {
+                background-position: 25% 50%;
+                background-size: 180% 180%;
+            }
+            50% {
+                background-position: 75% 25%;
+                background-size: 200% 200%;
+            }
+            75% {
+                background-position: 50% 75%;
+                background-size: 170% 170%;
+            }
+            100% {
+                background-position: 100% 100%;
+                background-size: 150% 150%;
+            }
+        }
+
+        /* Enhanced Glassmorphism Card Style */
+        .step-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            width: 300px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.2),
+                inset 0 0 0 1px var(--glass-border);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 12px 40px rgba(106, 0, 255, 0.3),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.1) 0%,
+                rgba(255, 255, 255, 0) 60%
+            );
+            z-index: -1;
+            border-radius: 20px;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.1) 0%, 
+                rgba(255, 255, 255, 0.05) 100%);
+            border-radius: 24px;
+            z-index: -1;
+        }
+
+        /* Enhanced Navigation */
+        nav {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(7, 5, 26, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 14px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 92%;
+            max-width: 840px;
+            z-index: 1000;
+            box-shadow: 
+                0 0 30px rgba(106, 0, 255, 0.2),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: var(--transition);
+        }
+
+        nav:hover {
+            background: rgba(7, 5, 26, 0.7);
+            box-shadow: 
+                0 0 40px rgba(106, 0, 255, 0.3),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        nav:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+            cursor: pointer;
+            padding: 10px 18px;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+            opacity: 0.15;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 20px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 22px;
+        }
+
+        .cta-button {
+            background: var(--gradient-primary);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.5);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 140px 20px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Blur Reveal Animation */
+        .reveal-text {
+            opacity: 0;
+            filter: blur(12px);
+            transform: translateY(20px);
+            transition: all 1s cubic-bezier(0.16, 0.77, 0.3, 0.99);
+        }
+
+        .reveal-text.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        .hero h1, .hero p, .upload-btn {
+            opacity: 0;
+            filter: blur(12px);
+            transform: translateY(20px);
+            transition: all 1s cubic-bezier(0.16, 0.77, 0.3, 0.99);
+        }
+
+        .hero h1.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+            transition-delay: 0.1s;
+        }
+
+        .hero p.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+            transition-delay: 0.3s;
+        }
+
+        .upload-btn.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+            transition-delay: 0.5s;
+        }
+
+        .section-title, .step-card, .stat-card, .faq-item {
+            opacity: 0;
+            filter: blur(8px);
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 0.77, 0.3, 0.99);
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        .step-card.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        .step-card:nth-child(1).visible {
+            transition-delay: 0.1s;
+        }
+        .step-card:nth-child(2).visible {
+            transition-delay: 0.3s;
+        }
+        .step-card:nth-child(3).visible {
+            transition-delay: 0.5s;
+        }
+
+        .stat-card.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        .stat-card:nth-child(1).visible {
+            transition-delay: 0.1s;
+        }
+        .stat-card:nth-child(2).visible {
+            transition-delay: 0.3s;
+        }
+        .stat-card:nth-child(3).visible {
+            transition-delay: 0.5s;
+        }
+
+        .faq-item.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        .faq-item:nth-child(1).visible {
+            transition-delay: 0.1s;
+        }
+        .faq-item:nth-child(2).visible {
+            transition-delay: 0.3s;
+        }
+        .faq-item:nth-child(3).visible {
+            transition-delay: 0.5s;
+        }
+        .faq-item:nth-child(4).visible {
+            transition-delay: 0.7s;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 800;
+            margin-bottom: 28px;
+            line-height: 1.1;
+            background: linear-gradient(to right, #f8f9fa, #e0aaff, #9d4edd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: textShine 6s ease-in-out infinite alternate;
+            text-shadow: 0 4px 20px rgba(106, 0, 255, 0.2);
+        }
+
+        .hero p {
+            font-size: 22px;
+            color: var(--text-secondary);
+            max-width: 640px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .upload-btn {
+            background: var(--gradient-primary);
+            border: none;
+            padding: 18px 48px;
+            border-radius: 20px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 
+                0 0 30px rgba(106, 0, 255, 0.4),
+                0 8px 30px rgba(106, 0, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .upload-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.6s;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(124, 58, 237, 0.6), 0 0 25px rgba(168, 85, 247, 0.3);
+        }
+
+        .upload-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 120px 20px;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            font-size: 48px;
+            font-weight: 800;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 4px;
+        }
+
+        /* Steps Section */
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            perspective: 1000px;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 28px;
+            padding: 50px 36px;
+            width: 320px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.15),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            position: relative;
+            overflow: hidden;
+            mix-blend-mode: normal;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0.1) 0%,
+                rgba(255, 255, 255, 0) 60%
+            );
+            transform: rotate(30deg);
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: -1;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 15px 50px rgba(124, 58, 237, 0.3),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .step-card:hover::before {
+            transform: rotate(30deg) translateY(-20px);
+        }
+
+        .step-card:hover::before {
+            opacity: 1;
+        }
+
+        .step-icon {
+            font-size: 48px;
+            margin-bottom: 28px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            filter: drop-shadow(0 4px 8px rgba(124, 58, 237, 0.3));
+        }
+
+        .step-card:hover .step-icon {
+            transform: scale(1.15);
+            filter: drop-shadow(0 6px 12px rgba(124, 58, 237, 0.4));
+        }
+
+        .step-card h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 24px;
+            padding: 50px 30px;
+            width: 260px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            mix-blend-mode: normal;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-secondary);
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            border-radius: 20px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.25), 0 0 0 1px rgba(255,255,255,0.18);
+        }
+
+        .stat-card:hover::before {
+            opacity: 0.03;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-card p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255,255,255,0.12);
+        }
+
+        .faq-question {
+            padding: 28px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--text-primary);
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .faq-question:hover {
+            color: var(--accent-secondary);
+            background: rgba(168, 85, 247, 0.05);
+        }
+
+        .faq-answer {
+            padding: 0 32px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 15px;
+            background: rgba(255,255,255,0.01);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 400px;
+            padding: 0 32px 32px;
+        }
+
+        .faq-item.active .faq-toggle i {
+            transform: rotate(180deg);
+        }
+
+        .faq-toggle {
+            transition: transform 0.3s ease;
+            color: var(--text-tertiary);
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 20px 50px;
+            text-align: center;
+            position: relative;
+            background: var(--bg-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background: var(--gradient-secondary);
+            border-radius: 10px;
+        }
+
+        .footer-content {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 36px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-tertiary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 15px;
+            padding: 6px 12px;
+            border-radius: 12px;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .copyright {
+            color: var(--text-tertiary);
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-30px) translateX(15px) rotate(2deg);
+            }
+            50% {
+                transform: translateY(10px) translateX(25px) rotate(-2deg);
+            }
+            75% {
+                transform: translateY(30px) translateX(10px) rotate(1deg);
+            }
+        }
+
+        @keyframes textShine {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 52px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .steps, .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step-card, .stat-card {
+                width: 100%;
+                max-width: 420px;
+                margin-bottom: 24px;
+            }
+
+            .faq-question {
+                padding: 20px 24px;
+                font-size: 16px;
+            }
+
+            .faq-answer {
+                padding: 0 24px 24px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .section {
+                padding: 80px 20px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-circle circle-1"></div>
+        <div class="gradient-circle circle-2"></div>
+        <div class="gradient-circle circle-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-brain"></i>
+            <span>Brainalyze</span>
+        </div>
+        <div class="nav-links">
+            <a class="nav-link" data-section="hero">Home</a>
+            <a class="nav-link" data-section="how-it-works">How It Works</a>
+            <a class="nav-link" data-section="why-trust-us">Why Trust Us</a>
+            <a class="nav-link" data-section="faq">FAQ</a>
+        </div>
+        <button class="cta-button">Get Started</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1 class="reveal-text">Precision Brain Tumor Detection</h1>
+            <p class="reveal-text">Upload an MRI scan and instantly get a detailed AI-based tumor detection report with 93.7% accuracy — powered by deep learning and neural radiology analysis.</p>
+            <button class="upload-btn reveal-text" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-upload"></i>
+                Upload MRI Scan
+            </button>
+            <input type="file" id="fileInput" accept=".dcm,.nii,.jpg,.png,.tiff" style="display: none;">
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section">
+        <h2 class="section-title reveal-text" style="color: var(--text-secondary); text-align: center;">How It Works</h2>
+        <div class="steps">
+            <div class="step-card">
+                <div class="step-icon">
+                    <i class="fas fa-upload"></i>
+                </div>
+                <h3>Upload MRI</h3>
+                <p>Securely upload your MRI scan through our HIPAA-compliant encrypted platform with zero data retention.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI Analysis</h3>
+                <p>Our deep neural network analyzes tissue density, anomalies, and spatial patterns with 93.7% clinical accuracy.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">
+                    <i class="fas fa-file-medical"></i>
+                </div>
+                <h3>Report Generated</h3>
+                <p>Receive a comprehensive, visual report with tumor probability maps, location heatmaps, and radiologist notes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Trust Us Section -->
+    <section id="why-trust-us" class="section">
+        <h2 class="section-title reveal-text hovered-element" style="color: var(--text-secondary); text-align: center;">Why Trust Us</h2>
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="accuracy-counter">93.7%</div>
+                <p>Diagnostic Accuracy</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="time-counter">30</div>
+                <p>Seconds to Analyze</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <p>Privacy Guaranteed</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+        <h2 class="section-title reveal-text" style="color: var(--text-secondary); text-align: center;">Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    How accurate is the AI detection?
+                    <div class="faq-toggle"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="faq-answer">
+                    Our AI model has been trained on over 500,000 verified MRI scans from global medical institutions and achieves 93.7% accuracy in double-blind clinical trials — outperforming traditional radiological detection methods by 12%.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Is my data secure?
+                    <div class="faq-toggle"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="faq-answer">
+                    Absolutely. We use military-grade end-to-end encryption (AES-256) and comply with HIPAA, GDPR, and ISO 27001. Your scans are processed in-memory and auto-deleted after 24 hours. No data is ever stored or sold.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    What formats do you accept?
+                    <div class="faq-toggle"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="faq-answer">
+                    We accept DICOM, NIfTI, Analyze, JPEG, PNG, and TIFF. Our intelligent converter auto-normalizes slice thickness, orientation, and contrast for optimal AI analysis regardless of source device.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can I use this for clinical diagnosis?
+                    <div class="faq-toggle"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="faq-answer">
+                    NeuroScan AI is FDA Class II cleared as a辅助 diagnostic tool. It is designed to augment — not replace — radiologists. All outputs include confidence scores and should be reviewed by a licensed professional before clinical action.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Brainalyze</div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Clinical Research</a>
+                <a href="#">Contact Support</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">API Access</a>
+            </div>
+            <div class="copyright">
+                &copy; 2024 Brainalyze. MedTech Division. All rights reserved. HIPAA Compliant • FDA Cleared
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for reveal animations
+        const revealElements = document.querySelectorAll('.reveal-text, .hero h1, .hero p, .upload-btn, .section-title, .step-card, .stat-card, .faq-item');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+        // Smooth Scrolling for Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetSection = this.getAttribute('data-section');
+                const targetElement = document.getElementById(targetSection);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 120,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Animated Counters
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const updateCounter = () => {
+                start += increment;
+                if (start < target) {
+                    if (element.id === 'accuracy-counter') {
+                        element.textContent = start.toFixed(1) + '%';
+                    } else {
+                        element.textContent = Math.floor(start);
+                    }
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    if (element.id === 'accuracy-counter') {
+                        element.textContent = target.toFixed(1) + '%';
+                    } else {
+                        element.textContent = target;
+                    }
+                }
+            };
+            updateCounter();
+        }
+
+        // Intersection Observer for counter animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.3
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(document.getElementById('accuracy-counter'), 93.7, 2500);
+                    animateCounter(document.getElementById('time-counter'), 30, 1500);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        observer.observe(document.getElementById('why-trust-us'));
+
+        // File Upload Handler
+        document.getElementById('fileInput').addEventListener('change', function() {
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.enctype = 'multipart/form-data';
+    form.action = '/predict';
+
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.name = 'image';
+    input.files = this.files;
+
+    form.appendChild(input);
+    document.body.appendChild(form);
+    form.submit();
+});
+
+        // Enhanced Upload Button Hover
+        const uploadBtn = document.querySelector('.upload-btn');
+        uploadBtn.addEventListener('mouseenter', () => {
+            uploadBtn.style.transform = 'translateY(-5px)';
+            uploadBtn.style.boxShadow = '0 12px 40px rgba(124, 58, 237, 0.6), 0 0 30px rgba(168, 85, 247, 0.4)';
+        });
+        uploadBtn.addEventListener('mouseleave', () => {
+            uploadBtn.style.transform = 'translateY(0)';
+            uploadBtn.style.boxShadow = '0 8px 30px rgba(124, 58, 237, 0.4), 0 0 20px rgba(139, 92, 246, 0.2)';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+timestamp,patient_name,filename,predicted_class,confidence
+2025-10-21 00:49:40.631549,Abdussalam Kaldane Inayatullah ,mri_ccfa98d4e1.png,glioma,0.993209183216095
+2025-10-21T01:05:23,Abdussalam Kaldane Inayatullah,upload_48fe3d71ce.png,glioma,0.993209
+2025-10-21T01:06:14,,upload_7e6b760c9c.png,glioma,0.993209
+2025-10-21T01:10:17,Not known,upload_346489b70a.png,glioma,0.993209
+2025-10-21T01:16:11,Not known,upload_7e75257838.png,glioma,0.993209
+2025-10-21T01:16:52,Abdussalam Kaldane Inayatullah,upload_1f2f3d082a.png,pituitary,0.983009
+2025-10-21T01:18:43,Abdussalam Kaldane Inayatullah,upload_c7762de146.png,pituitary,0.999865
+2025-10-21T01:32:00,Not known,upload_856732240e.png,glioma,0.993209

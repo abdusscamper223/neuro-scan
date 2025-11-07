@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NeuroScan AI | Prediction Result</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+  <style>
+    body {
+      background: #07051a;
+      color: #f8f9fa;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 100px auto 60px;
+      padding: 0 20px;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 34px;
+      font-weight: 800;
+      margin-bottom: 40px;
+      color: #ffffff;
+    }
+
+    .result-box {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      padding: 35px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .left-panel {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .right-panel {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .right-panel img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 25px rgba(120, 60, 255, 0.15);
+      object-fit: contain;
+    }
+
+    .sub-title {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #dcd4ff;
+    }
+
+    .progress {
+      width: 100%;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px 0 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(135deg, #6a00ff, #9d4edd);
+      width: 0%;
+      transition: width 0.6s ease-in-out;
+    }
+
+    .btn {
+      padding: 12px 22px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .btn-download {
+      background: #6a00ff;
+      color: white;
+      transition: background 0.2s;
+    }
+
+    .btn-download:hover {
+      background: #8b33ff;
+    }
+
+    .btn-back {
+      background: #444;
+      color: white;
+      margin-left: 10px;
+      text-decoration: none;
+    }
+
+    .alert-invalid, .alert-valid {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .alert-invalid {
+      background: rgba(255, 50, 50, 0.08);
+      border: 1px solid rgba(255, 80, 80, 0.5);
+    }
+
+    .alert-valid {
+      background: rgba(106, 0, 255, 0.08);
+      border: 1px solid rgba(157, 78, 221, 0.35);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-content {
+      background: #141124;
+      margin: 10% auto;
+      padding: 25px 30px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      width: 90%;
+      max-width: 420px;
+      color: #fff;
+    }
+
+    .modal-content input[type="text"],
+    .modal-content input[type="date"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      color: #cfc9ff;
+    }
+
+    @media (max-width: 900px) {
+      .result-box {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .right-panel img {
+        max-width: 300px;
+        margin-top: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Brain Tumor MRI Result</h1>
+    <div class="result-box">
+      <div class="left-panel">
+        <h2 class="sub-title">Prediction</h2>
+        <p style="font-size:24px;font-weight:700">{{ prediction }}</p>
+
+        <h2 class="sub-title">Confidence</h2>
+        <div class="progress">
+          <div class="progress-bar" id="bar"></div>
+        </div>
+        <p style="font-weight:600;">{{ confidence }}%</p>
+
+        {% if prediction == "MRI image not detected" %}
+          <div class="alert-invalid">
+            <h3 style="margin:0;color:#ff6b6b;">Please insert only MRI image</h3>
+            <p style="color:#ffb3b3;margin:6px 0 0">{{ info }}</p>
+          </div>
+        {% else %}
+          <div class="alert-valid">
+            <h3 style="margin:0;color:#d6c7ff;">Tumor Info</h3>
+            <p style="color:#e0e0e6;margin:6px 0 0">{{ info|safe }}</p>
+          </div>
+        {% endif %}
+
+        <button class="btn btn-download" id="openModalBtn">
+          <i class="fas fa-file-pdf"></i> Download PDF Report
+        </button>
+
+        <!-- Modal -->
+        <div id="reportModal" class="modal">
+          <div class="modal-content">
+            <h2 style="color:#d6c7ff;">Generate Report</h2>
+            <form id="reportForm" method="POST" action="/generate_report">
+              <input type="hidden" name="image_name" value="{{ image_name }}">
+              <input type="hidden" name="prediction" value="{{ prediction }}">
+              <input type="hidden" name="confidence" value="{{ confidence }}">
+
+              <label for="patient_name">Patient Name</label>
+              <input type="text" id="patient_name" name="patient_name" placeholder="Enter patient name" required>
+
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" name="dob" required>
+
+              <button type="submit" class="btn btn-download" style="width:100%;margin-top:15px;">Generate Report</button>
+              <button type="button" id="closeModalBtn" class="btn btn-back" style="width:100%;margin-top:10px;">Cancel</button>
+            </form>
+          </div>
+        </div>
+
+        <a href="/" class="btn-back btn">← Back to Home</a>
+      </div>
+
+      <div class="right-panel">
+        <img src="{{ url_for('static', filename='uploads/' + image_url) }}" alt="MRI Image Preview">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const conf = Number("{{ confidence }}") || 0;
+    document.getElementById('bar').style.width = Math.min(conf, 100) + '%';
+
+    document.getElementById("openModalBtn").onclick = () => {
+      document.getElementById("reportModal").style.display = "block";
+    };
+    document.getElementById("closeModalBtn").onclick = () => {
+      document.getElementById("reportModal").style.display = "none";
+    };
+    window.onclick = function(event) {
+      if (event.target == document.getElementById("reportModal")) {
+        document.getElementById("reportModal").style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>

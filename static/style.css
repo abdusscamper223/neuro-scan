@@ -1,0 +1,116 @@
+:root{
+  --bg:#f6f8fb;
+  --card-bg:#ffffff;
+  --muted:#6c757d;
+  --accent:#1e6ef1;
+  --accent-dark:#1558b5;
+  --success:#28a745;
+  --text:#0b1b2b;
+}
+
+body.app-bg {
+  background: var(--bg);
+  font-family: "Inter", sans-serif;
+  color: var(--text);
+}
+
+/* TITLE */
+.main-title{
+  font-family: "Merriweather", serif;
+  font-weight: 900;
+  font-size: 46px;
+  color: #112233;
+}
+
+/* UPLOAD FORM */
+.upload-form{
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+.input-field{
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border:1px solid #d4d9df;
+  background:white;
+}
+.file-input{
+  flex: 1;
+  padding:9px;
+}
+.predict-btn{
+  background: var(--accent);
+  border:none;
+  color:white;
+  font-weight:600;
+  padding: 12px 28px;
+  border-radius:10px;
+}
+.predict-btn:hover{ background:var(--accent-dark); }
+
+/* RESULT CARD */
+.main-card{
+  background: var(--card-bg);
+  border-radius: 12px;
+}
+
+/* INNER RESULT BOXES */
+.inner-card{
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+.card-label{
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.prediction-title{
+  font-family: "Merriweather", serif;
+  font-size: 40px;
+  font-weight:700;
+  color:#112233;
+}
+
+/* CONFIDENCE BAR */
+.progress{
+  background: rgba(0,0,0,0.06);
+  border-radius: 10px;
+  overflow:hidden;
+}
+.progress-bar-success{
+  background: linear-gradient(90deg,#2fbf6e,#28a745);
+}
+.confidence-number{ font-weight:700; font-size:18px; }
+
+/* MRI */
+.mri-preview{
+  width:100%;
+  border-radius:10px;
+  border:6px solid #f1f4f7;
+  object-fit:contain;
+}
+.mri-empty{
+  width:100%;
+  height:230px;
+  background:#f4f7fa;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+}
+
+/* PDF Button */
+.btn-download{
+  padding:12px;
+  border-radius:10px;
+  font-weight:600;
+}
+
+/* Disclaimer */
+.disclaimer{
+  margin:18px 0 2px;
+  color:var(--muted);
+  font-size:15px;
+}
